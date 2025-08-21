@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Website B - Private</title>
+</head>
+<body>
+<h2>Website B - Password Protected</h2>
+
+<p id="info"></p>
+<input type="password" id="pass" placeholder="Enter password">
+<button id="approve">Approve</button>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const amount = params.get("amount");
+document.getElementById("info").textContent = 
+  "Website A requested: " + amount + " USD";
+
+// URL public Website A
+const siteA = "https://username.github.io/repo-name/siteA.html";
+
+// simple password check
+document.getElementById("approve").onclick = () => {
+  const password = document.getElementById("pass").value;
+  if(password === "55555") { // password you set
+    window.location.href = siteA + "?approved=1&amount=" + amount;
+  } else {
+    alert("Wrong password! ❌");
+  }
+};
+</script>
+</body>
+</html>
